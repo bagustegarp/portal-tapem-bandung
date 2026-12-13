@@ -99,6 +99,13 @@
       padding: 0 20px;
     }
 
+    /* Opsi 1: Header Atas & Footer Bawah Melebar Penuh (Full-Width Edge-to-Edge) */
+    .navbar .container,
+    footer .container {
+      max-width: 100%;
+      padding: 0 32px;
+    }
+
     /* Strip Tri-Warna Identitas Kota Bandung */
     .bandung-ribbon {
       height: 4px;
@@ -871,6 +878,10 @@
     }
 
     @media (max-width: 680px) {
+      .navbar .container,
+      footer .container {
+        padding: 0 16px;
+      }
       .logos-wrapper img.logo-pemkot { height: 32px; }
       .logos-wrapper img.logo-bagtapem { height: 24px; }
       .brand-name { font-size: 0.92rem; }
