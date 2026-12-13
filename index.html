@@ -995,7 +995,7 @@
           </a>
 
           <!-- Admin SPPG & KMP -->
-          <div role="button" tabindex="0" class="service-card admin-card" data-type="admin" data-strip-prefix="ADMIN 01" data-title="Admin SPPG & KMP" data-url="https://admin-sppg-kmp-bandung.vercel.app/" data-keywords="admin sppg kmp monitoring rekap dashboard">
+          <div role="button" tabindex="0" class="service-card admin-card" data-admin-id="admin-sppg" data-type="admin" data-strip-prefix="ADMIN 01" data-title="Admin SPPG & KMP" data-url="https://admin-sppg-kmp-bandung.vercel.app/" data-keywords="admin sppg kmp monitoring rekap dashboard">
             <div class="card-top-strip">
               <span class="strip-label">ADMIN 01 &nbsp;|&nbsp; Admin &bull; Terkunci</span>
             </div>
@@ -1075,7 +1075,7 @@
           </a>
 
           <!-- Admin PKL & Bangli -->
-          <div role="button" tabindex="0" class="service-card admin-card" data-type="admin" data-strip-prefix="ADMIN 02" data-title="Admin PKL & Bangli" data-url="https://tapem-admin.vercel.app/" data-keywords="admin pkl bangli tapem rekap monitoring">
+          <div role="button" tabindex="0" class="service-card admin-card" data-admin-id="admin-pkl" data-type="admin" data-strip-prefix="ADMIN 02" data-title="Admin PKL & Bangli" data-url="https://tapem-admin.vercel.app/" data-keywords="admin pkl bangli tapem rekap monitoring">
             <div class="card-top-strip">
               <span class="strip-label">ADMIN 02 &nbsp;|&nbsp; Admin &bull; Terkunci</span>
             </div>
@@ -1187,7 +1187,7 @@
           </a>
 
           <!-- Admin Calur -->
-          <div role="button" tabindex="0" class="service-card admin-card" data-type="admin" data-strip-prefix="ADMIN 03" data-title="Admin Calur (Master)" data-url="https://tapem.rf.gd/master.html" data-keywords="admin calur master camat lurah tapem">
+          <div role="button" tabindex="0" class="service-card admin-card" data-admin-id="admin-calur" data-type="admin" data-strip-prefix="ADMIN 03" data-title="Admin Calur (Master)" data-url="https://tapem.rf.gd/master.html" data-keywords="admin calur master camat lurah tapem">
             <div class="card-top-strip">
               <span class="strip-label">ADMIN 03 &nbsp;|&nbsp; Admin &bull; Terkunci</span>
             </div>
@@ -1294,8 +1294,9 @@
     const KODE_AKSES_ADMIN = "tapem2026";
     // =========================================================================
 
-    const SESSION_KEY = "bagtapem_bandung_admin_unlocked";
+    const SESSION_KEY = "bagtapem_bandung_unlocked_admins";
     let pendingUrl = "";
+    let pendingTargetId = ""; // Menyimpan ID kartu admin spesifik atau "ALL" untuk keseluruhan
 
     // 1. Jam & Tanggal Real-time (WIB)
     function updateClock() {
@@ -1315,40 +1316,78 @@
     updateClock();
     setInterval(updateClock, 15000);
 
-    // 2. Status Kunci Admin
-    function isUnlocked() {
-      return sessionStorage.getItem(SESSION_KEY) === "true";
+    // 2. Status Kunci Admin (Per-Kartu vs Keseluruhan)
+    function getUnlockedAdmins() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function isAdminUnlocked(adminId) {
+      return getUnlockedAdmins().includes(adminId);
+    }
+
+    function unlockSingleAdmin(adminId) {
+      const current = getUnlockedAdmins();
+      if (!current.includes(adminId)) {
+        current.push(adminId);
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(current));
+      }
+    }
+
+    function unlockAllAdmins() {
+      const allIds = Array.from(document.querySelectorAll(".admin-card"))
+        .map(card => card.getAttribute("data-admin-id"));
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(allIds));
+    }
+
+    function lockAllAdmins() {
+      sessionStorage.removeItem(SESSION_KEY);
     }
 
     function syncAdminUI() {
-      const unlocked = isUnlocked();
       const lockBtn = document.getElementById("lockStatusBtn");
       const lockText = document.getElementById("lockStatusText");
       const adminCards = document.querySelectorAll(".admin-card");
+      const totalAdmins = adminCards.length;
+      let unlockedCount = 0;
 
-      if (unlocked) {
+      adminCards.forEach(card => {
+        const adminId = card.getAttribute("data-admin-id");
+        const prefix = card.getAttribute("data-strip-prefix");
+        if (isAdminUnlocked(adminId)) {
+          unlockedCount++;
+          card.querySelector(".strip-label").innerHTML = `${prefix} &nbsp;|&nbsp; Admin &bull; Terbuka`;
+        } else {
+          card.querySelector(".strip-label").innerHTML = `${prefix} &nbsp;|&nbsp; Admin &bull; Terkunci`;
+        }
+      });
+
+      if (unlockedCount === totalAdmins && totalAdmins > 0) {
         lockBtn.classList.add("unlocked");
         lockText.textContent = "Admin Terbuka (Klik untuk Kunci)";
-        adminCards.forEach(card => {
-          const prefix = card.getAttribute("data-strip-prefix");
-          card.querySelector(".strip-label").innerHTML = `${prefix} &nbsp;|&nbsp; Admin &bull; Terbuka`;
-        });
+      } else if (unlockedCount > 0) {
+        lockBtn.classList.remove("unlocked");
+        lockText.textContent = `Buka Semua Admin (${unlockedCount}/${totalAdmins})`;
       } else {
         lockBtn.classList.remove("unlocked");
         lockText.textContent = "Admin Terkunci";
-        adminCards.forEach(card => {
-          const prefix = card.getAttribute("data-strip-prefix");
-          card.querySelector(".strip-label").innerHTML = `${prefix} &nbsp;|&nbsp; Admin &bull; Terkunci`;
-        });
       }
     }
 
     function toggleAdminLock() {
-      if (isUnlocked()) {
-        sessionStorage.removeItem(SESSION_KEY);
+      const totalAdmins = document.querySelectorAll(".admin-card").length;
+      const unlockedCount = getUnlockedAdmins().length;
+
+      if (unlockedCount === totalAdmins && totalAdmins > 0) {
+        lockAllAdmins();
         syncAdminUI();
       } else {
-        openModal("Seluruh Dashboard Admin", "");
+        openModal("Seluruh Dashboard Admin (Keseluruhan)", "", "ALL");
       }
     }
 
@@ -1358,8 +1397,9 @@
     const passInput = document.getElementById("adminPassInput");
     const errorLabel = document.getElementById("errorLabel");
 
-    function openModal(title, url) {
+    function openModal(title, url, targetId) {
       pendingUrl = url;
+      pendingTargetId = targetId;
       document.getElementById("targetAppName").textContent = title;
       passInput.value = "";
       passInput.type = "password";
@@ -1374,16 +1414,19 @@
       modalOverlay.classList.remove("open");
       modalOverlay.setAttribute("aria-hidden", "true");
       pendingUrl = "";
+      pendingTargetId = "";
     }
 
     document.querySelectorAll(".admin-card").forEach(card => {
       const handleOpen = () => {
+        const adminId = card.getAttribute("data-admin-id");
         const url = card.getAttribute("data-url");
         const title = card.getAttribute("data-title");
-        if (isUnlocked()) {
+
+        if (isAdminUnlocked(adminId)) {
           window.open(url, "_blank", "noopener,noreferrer");
         } else {
-          openModal(title, url);
+          openModal(title, url, adminId);
         }
       };
 
@@ -1399,7 +1442,12 @@
     document.getElementById("adminPassForm").addEventListener("submit", function(e) {
       e.preventDefault();
       if (passInput.value.trim() === KODE_AKSES_ADMIN) {
-        sessionStorage.setItem(SESSION_KEY, "true");
+        if (pendingTargetId === "ALL") {
+          unlockAllAdmins();
+        } else if (pendingTargetId) {
+          unlockSingleAdmin(pendingTargetId);
+        }
+
         syncAdminUI();
         const urlToGo = pendingUrl;
         closeModal();
