@@ -9,24 +9,25 @@
   <link rel="icon" type="image/png" href="logo-pemkot.png" />
   <link rel="apple-touch-icon" href="logo-pemkot.png" />
 
-  <!-- Google Fonts: Plus Jakarta Sans (Tegas, Modern, dan Konsisten) -->
+  <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      /* Palet Warna Resmi Pemkot Bandung & BAGTAPEM */
       --bdg-navy: #0a192f;
       --bdg-blue: #00529b;
+      --bdg-blue-hover: #003e75;
       --bdg-blue-light: #e0f2fe;
       --bdg-green: #047857;
+      --bdg-green-hover: #065f46;
       --bdg-green-light: #d1fae5;
-      --bdg-gold: #d97706;
+      --bdg-gold: #b45309;
+      --bdg-gold-bright: #d97706;
       --bdg-gold-light: #fef3c7;
       --bdg-gold-border: #fde68a;
 
-      --bg-canvas: #f1f5f9;
       --surface: #ffffff;
       --text-main: #0f172a;
       --text-body: #475569;
@@ -35,9 +36,9 @@
       --border-strong: #cbd5e1;
       --danger: #dc2626;
 
-      --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-      --shadow-card-hover: 0 14px 28px -6px rgba(0, 82, 155, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
-      --shadow-float: 0 12px 32px -4px rgba(10, 25, 47, 0.16);
+      --shadow-card: 0 10px 25px -5px rgba(8, 20, 40, 0.22), 0 4px 10px -2px rgba(8, 20, 40, 0.12);
+      --shadow-card-hover: 0 20px 36px -6px rgba(8, 20, 40, 0.34), 0 8px 16px -4px rgba(0, 82, 155, 0.22);
+      --shadow-float: 0 14px 34px -4px rgba(8, 20, 40, 0.28);
     }
 
     *, *::before, *::after {
@@ -52,7 +53,6 @@
     }
 
     body {
-      background-color: var(--bg-canvas);
       color: var(--text-main);
       line-height: 1.55;
       min-height: 100vh;
@@ -61,21 +61,22 @@
       position: relative;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      background-color: #0a192f;
     }
 
-    /* Watermark Latar Belakang Halus */
-    .page-watermark {
+    /* Full Background bg-bandung.jpg Satu Layar Penuh */
+    body::before {
+      content: "";
       position: fixed;
-      top: 56%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: min(460px, 72vw);
-      height: auto;
-      opacity: 0.045;
+      inset: 0;
+      background-image:
+        linear-gradient(135deg, rgba(8, 20, 42, 0.85) 0%, rgba(0, 62, 118, 0.78) 52%, rgba(4, 92, 68, 0.80) 100%),
+        url('bg-bandung.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: -1;
       pointer-events: none;
-      user-select: none;
-      z-index: 0;
-      filter: grayscale(20%);
     }
 
     .container {
@@ -94,16 +95,31 @@
       z-index: 30;
     }
 
-    /* Navbar Atas */
+    /* Navbar Atas + Watermark Logo BAGTAPEM */
     .navbar {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 4px 20px rgba(8, 20, 40, 0.14);
       position: sticky;
       top: 0;
       z-index: 25;
       padding: 12px 0;
+      overflow: hidden;
+    }
+
+    .navbar-watermark {
+      position: absolute;
+      right: 2%;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 118px;
+      width: auto;
+      opacity: 0.085;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
     }
 
     .navbar-inner {
@@ -112,6 +128,8 @@
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
     }
 
     .brand-group {
@@ -170,7 +188,7 @@
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-body);
-      background: #f8fafc;
+      background: rgba(248, 250, 252, 0.9);
       border: 1px solid var(--border-soft);
       padding: 7px 12px;
       border-radius: 999px;
@@ -193,7 +211,7 @@
     }
 
     .lock-pill:hover {
-      filter: brightness(0.97);
+      filter: brightness(0.96);
     }
 
     .lock-pill.unlocked {
@@ -202,21 +220,40 @@
       color: #065f46;
     }
 
-    /* Hero Banner dengan Background Gedung/Kota Bandung */
+    /* Header Banner Atas (Menyatu dengan Full Background Bandung) */
     .hero {
       position: relative;
-      background-image:
-        linear-gradient(125deg, rgba(10, 25, 47, 0.90) 0%, rgba(0, 82, 155, 0.84) 55%, rgba(4, 120, 87, 0.82) 100%),
-        url('bg-bandung.jpg');
-      background-size: cover;
-      background-position: center;
       color: #ffffff;
-      padding: 44px 0 76px;
+      padding: 40px 0 36px;
       z-index: 1;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
     }
 
     .hero-content {
       max-width: 720px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-header-watermark {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 190px;
+      height: auto;
+      opacity: 0.11;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
     }
 
     .hero-badge {
@@ -224,14 +261,14 @@
       align-items: center;
       gap: 8px;
       background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(8px);
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.03em;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero-badge .pulse-dot {
@@ -243,31 +280,32 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.2;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 12px rgba(8, 20, 40, 0.35);
     }
 
     .hero p {
-      font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.9);
       font-weight: 400;
-      max-width: 620px;
+      max-width: 630px;
     }
 
-    /* Floating Search & Filter Panel (Mengambang di Batas Hero) */
-    .floating-controls-wrap {
+    /* Search & Filter Panel */
+    .controls-wrap {
       position: relative;
       z-index: 10;
-      margin-top: -36px;
       margin-bottom: 34px;
     }
 
     .controls-panel {
-      background: var(--surface);
-      border: 1px solid rgba(226, 232, 240, 0.9);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
       border-radius: 16px;
       padding: 14px 18px;
       box-shadow: var(--shadow-float);
@@ -314,7 +352,7 @@
       outline: none;
       background: #ffffff;
       border-color: var(--bdg-blue);
-      box-shadow: 0 0 0 3px rgba(0, 82, 155, 0.12);
+      box-shadow: 0 0 0 3px rgba(0, 82, 155, 0.14);
     }
 
     .filter-pills {
@@ -346,7 +384,7 @@
     .filter-btn.active {
       background: var(--surface);
       color: var(--bdg-blue);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
     }
 
     /* Main Content */
@@ -358,7 +396,7 @@
     }
 
     .category-block {
-      margin-bottom: 36px;
+      margin-bottom: 38px;
     }
 
     .category-block.hidden {
@@ -383,126 +421,137 @@
       width: 5px;
       height: 22px;
       border-radius: 99px;
-      background: var(--bdg-blue);
+      background: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
     }
 
-    .category-bar.green { background: var(--bdg-green); }
-    .category-bar.navy { background: var(--bdg-navy); }
+    .category-bar.green {
+      background: #34d399;
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
+    }
+
+    .category-bar.gold {
+      background: #fbbf24;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+    }
 
     .category-title-wrap h2 {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--text-main);
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffffff;
       letter-spacing: -0.01em;
+      text-shadow: 0 2px 8px rgba(8, 20, 40, 0.35);
     }
 
     .category-count {
       font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid var(--border-soft);
-      padding: 4px 10px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      padding: 4px 12px;
       border-radius: 999px;
     }
 
-    /* Grid Kartu Layanan */
+    /* Grid & Desain Kartu Layanan Modern (Berisi, Tegas, Tidak Kosong) */
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 20px;
     }
 
     .service-card {
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 22px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 18px;
+      padding: 0;
       text-decoration: none;
       color: inherit;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       box-shadow: var(--shadow-card);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
       cursor: pointer;
       position: relative;
       overflow: hidden;
     }
 
-    .service-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--bdg-blue);
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
-
-    .service-card.green-top::before { background: var(--bdg-green); }
-    .service-card.admin-card::before {
-      background: linear-gradient(90deg, #d97706, #f59e0b);
-      opacity: 1;
-    }
-
     .service-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
       box-shadow: var(--shadow-card-hover);
-      border-color: #bfdbfe;
-    }
-
-    .service-card:hover::before {
-      opacity: 1;
-    }
-
-    .service-card.admin-card:hover {
-      border-color: #fcd34d;
+      border-color: #ffffff;
     }
 
     .service-card.hidden {
       display: none;
     }
 
-    .card-head {
+    /* Header Atas Kartu Berwarna Lembut */
+    .card-banner {
+      padding: 16px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      border-bottom: 1px solid #eef2f6;
+      background: linear-gradient(135deg, #f8fbff 0%, #eef6ff 100%);
+    }
+
+    .service-card.green-theme .card-banner {
+      background: linear-gradient(135deg, #f6fdf9 0%, #e8fbf1 100%);
+    }
+
+    .service-card.admin-card .card-banner {
+      background: linear-gradient(135deg, #fffdf5 0%, #fef3c7 100%);
+      border-bottom-color: #fde68a;
+    }
+
+    .card-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .icon-box {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
     }
 
     .icon-blue {
-      background: var(--bdg-blue-light);
-      color: var(--bdg-blue);
+      background: var(--bdg-blue);
+      color: #ffffff;
     }
 
     .icon-green {
-      background: var(--bdg-green-light);
-      color: var(--bdg-green);
+      background: var(--bdg-green);
+      color: #ffffff;
     }
 
     .icon-gold {
-      background: var(--bdg-gold-light);
-      color: var(--bdg-gold);
-      border: 1px solid var(--bdg-gold-border);
+      background: var(--bdg-gold-bright);
+      color: #ffffff;
+    }
+
+    .module-code {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
     }
 
     .pill-tag {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -511,70 +560,162 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
     }
 
     .tag-operasional {
-      background: #eff6ff;
+      background: #ffffff;
       color: var(--bdg-blue);
+      border: 1px solid #bfdbfe;
     }
 
     .tag-wilayah {
-      background: #ecfdf5;
+      background: #ffffff;
       color: var(--bdg-green);
+      border: 1px solid #a7f3d0;
     }
 
     .tag-admin {
-      background: var(--bdg-gold-light);
-      color: #b45309;
-      border: 1px solid var(--bdg-gold-border);
+      background: #ffffff;
+      color: var(--bdg-gold);
+      border: 1px solid #fcd34d;
     }
 
-    .card-content h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
+    /* Isi Tengah Kartu */
+    .card-body {
+      padding: 18px 20px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-body h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
       color: var(--text-main);
       margin-bottom: 6px;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
-    .card-content p {
-      font-size: 0.85rem;
+    .card-body p {
+      font-size: 0.84rem;
       color: var(--text-body);
       line-height: 1.55;
+      margin-bottom: 16px;
     }
 
+    /* Kotak Ringkasan Info Agar Kartu Terstruktur & Tidak Kosong */
+    .card-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-item:first-child {
+      border-right: 1px solid #e2e8f0;
+      padding-right: 8px;
+    }
+
+    .meta-item:last-child {
+      padding-left: 4px;
+    }
+
+    .meta-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .meta-value {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Footer Kartu dengan Tombol Aksi Modern */
     .card-foot {
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px solid #f1f5f9;
+      padding: 12px 20px 18px;
+    }
+
+    .card-action-bar {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-    }
-
-    .btn-link-label {
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: #f1f5f9;
+      color: var(--bdg-blue);
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--bdg-blue);
+      transition: all 0.2s ease;
+    }
+
+    .action-arrow-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: gap 0.18s ease;
+      justify-content: center;
+      font-size: 0.85rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+      transition: transform 0.2s ease;
     }
 
-    .service-card:hover .btn-link-label {
-      gap: 9px;
+    .service-card:hover .card-action-bar {
+      background: var(--bdg-blue);
+      color: #ffffff;
     }
 
-    .admin-card .btn-link-label {
-      color: #b45309;
+    .service-card:hover .action-arrow-circle {
+      color: var(--bdg-blue);
+      transform: translateX(3px);
     }
 
-    .server-tag {
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: #94a3b8;
+    /* Tema Hijau saat Hover */
+    .service-card.green-theme .card-action-bar {
+      color: var(--bdg-green);
+    }
+
+    .service-card.green-theme:hover .card-action-bar {
+      background: var(--bdg-green);
+      color: #ffffff;
+    }
+
+    .service-card.green-theme:hover .action-arrow-circle {
+      color: var(--bdg-green);
+    }
+
+    /* Tema Admin Emas saat Hover */
+    .service-card.admin-card .card-action-bar {
+      background: #fffbeb;
+      color: var(--bdg-gold);
+      border: 1px solid #fde68a;
+    }
+
+    .service-card.admin-card:hover .card-action-bar {
+      background: var(--bdg-gold-bright);
+      color: #ffffff;
+      border-color: var(--bdg-gold-bright);
+    }
+
+    .service-card.admin-card:hover .action-arrow-circle {
+      color: var(--bdg-gold);
     }
 
     /* Empty State Pencarian */
@@ -592,13 +733,13 @@
       display: block;
     }
 
-    /* Modal Password Admin */
+    /* Modal Verifikasi Password Admin */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(10, 25, 47, 0.62);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      background: rgba(10, 25, 47, 0.68);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -616,7 +757,7 @@
       max-width: 420px;
       border-radius: 20px;
       border: 1px solid var(--border-soft);
-      box-shadow: 0 24px 48px -12px rgba(10, 25, 47, 0.35);
+      box-shadow: 0 24px 48px -12px rgba(10, 25, 47, 0.42);
       padding: 26px;
       position: relative;
       overflow: hidden;
@@ -674,7 +815,7 @@
     .target-box {
       background: #f8fafc;
       border: 1px solid var(--border-soft);
-      border-left: 3px solid var(--bdg-gold);
+      border-left: 3px solid var(--bdg-gold-bright);
       border-radius: 10px;
       padding: 10px 14px;
       margin-bottom: 16px;
@@ -779,11 +920,12 @@
       background: #003f7a;
     }
 
-    /* Footer Resmi dengan Logo & Watermark Instansi */
+    /* Footer Resmi */
     footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border-soft);
-      padding: 22px 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 255, 255, 0.6);
+      padding: 20px 0;
       position: relative;
       z-index: 2;
     }
@@ -810,8 +952,8 @@
 
     .footer-text {
       font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-body);
+      font-weight: 700;
+      color: var(--text-main);
     }
 
     .footer-sub {
@@ -822,7 +964,8 @@
     @media (max-width: 640px) {
       .logos-wrapper img { height: 34px; }
       .brand-name { font-size: 0.92rem; }
-      .hero { padding: 34px 0 64px; }
+      .hero { padding: 30px 0 26px; }
+      .hero-header-watermark { width: 130px; opacity: 0.09; }
       .apps-grid { grid-template-columns: 1fr; }
       .footer-inner { flex-direction: column; text-align: center; }
     }
@@ -830,14 +973,13 @@
 </head>
 <body>
 
-  <!-- Watermark Latar Halaman -->
-  <img src="logo-bagtapem.png" alt="" class="page-watermark" aria-hidden="true" />
-
   <!-- Pita Warna Identitas Kota Bandung -->
   <div class="bandung-ribbon"></div>
 
-  <!-- Navigasi Atas -->
+  <!-- Navigasi & Header Atas + Watermark BAGTAPEM -->
   <header class="navbar">
+    <img src="logo-bagtapem.png" alt="" class="navbar-watermark" aria-hidden="true" />
+
     <div class="container navbar-inner">
       <div class="brand-group">
         <div class="logos-wrapper">
@@ -863,22 +1005,23 @@
     </div>
   </header>
 
-  <!-- Hero Section dengan Foto Kota Bandung -->
+  <!-- Header Sambutan dengan Watermark Logo BAGTAPEM -->
   <section class="hero">
-    <div class="container">
+    <div class="container hero-inner">
       <div class="hero-content">
         <div class="hero-badge">
           <span class="pulse-dot"></span>
           <span>SISTEM INFORMASI &amp; PELAPORAN TERINTEGRASI</span>
         </div>
         <h1>Portal Layanan Digital Terpadu</h1>
-        <p>Akses satu pintu untuk pendataan lapangan, pelaporan kewilayahan Kecamatan &amp; Kelurahan, serta dashboard monitoring Bagian Tata Pemerintahan.</p>
+        <p>Akses satu pintu untuk pendataan lapangan, pelaporan kewilayahan Kecamatan &amp; Kelurahan, serta dashboard monitoring Bagian Tata Pemerintahan Kota Bandung.</p>
       </div>
+      <img src="logo-bagtapem.png" alt="" class="hero-header-watermark" aria-hidden="true" />
     </div>
   </section>
 
-  <!-- Search & Filter Floating Bar -->
-  <div class="container floating-controls-wrap">
+  <!-- Search & Filter Bar -->
+  <div class="container controls-wrap">
     <div class="controls-panel">
       <div class="search-field">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -914,46 +1057,84 @@
           <!-- Input SPPG & KMP -->
           <a href="https://sppg-kmp-bandung.vercel.app/" target="_blank" rel="noopener noreferrer" class="service-card" data-type="operasional" data-keywords="sppg kmp input petugas laporan bandung">
             <div>
-              <div class="card-head">
-                <div class="icon-box icon-blue">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                  </svg>
+              <div class="card-banner">
+                <div class="card-banner-left">
+                  <div class="icon-box icon-blue">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                  </div>
+                  <span class="module-code">MODUL 01</span>
                 </div>
                 <span class="pill-tag tag-operasional">Input Petugas</span>
               </div>
-              <div class="card-content">
-                <h3>Input Data SPPG &amp; KMP</h3>
-                <p>Formulir pengisian data lapangan dan pelaporan kegiatan SPPG serta KMP Kota Bandung.</p>
+
+              <div class="card-body">
+                <div>
+                  <h3>Input Data SPPG &amp; KMP</h3>
+                  <p>Formulir pengisian data lapangan dan pelaporan kegiatan SPPG serta KMP Kota Bandung.</p>
+                </div>
+                <div class="card-meta-grid">
+                  <div class="meta-item">
+                    <span class="meta-label">Pengguna</span>
+                    <span class="meta-value">Petugas Lapangan</span>
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-label">Layanan</span>
+                    <span class="meta-value">Formulir Pendataan</span>
+                  </div>
+                </div>
               </div>
             </div>
+
             <div class="card-foot">
-              <span class="btn-link-label">Buka Aplikasi Input <span>&rarr;</span></span>
-              <span class="server-tag">sppg-kmp-bandung</span>
+              <div class="card-action-bar">
+                <span>Buka Aplikasi Input</span>
+                <span class="action-arrow-circle">&rarr;</span>
+              </div>
             </div>
           </a>
 
           <!-- Admin SPPG & KMP -->
           <div role="button" tabindex="0" class="service-card admin-card" data-type="admin" data-title="Admin SPPG & KMP" data-url="https://admin-sppg-kmp-bandung.vercel.app/" data-keywords="admin sppg kmp monitoring rekap dashboard">
             <div>
-              <div class="card-head">
-                <div class="icon-box icon-gold">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                  </svg>
+              <div class="card-banner">
+                <div class="card-banner-left">
+                  <div class="icon-box icon-gold">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                  </div>
+                  <span class="module-code">ADMIN 01</span>
                 </div>
                 <span class="pill-tag tag-admin">Admin &bull; Terkunci</span>
               </div>
-              <div class="card-content">
-                <h3>Admin SPPG &amp; KMP</h3>
-                <p>Dashboard verifikasi, rekapitulasi laporan masuk, dan ekspor data master SPPG &amp; KMP.</p>
+
+              <div class="card-body">
+                <div>
+                  <h3>Admin SPPG &amp; KMP</h3>
+                  <p>Dashboard verifikasi, rekapitulasi laporan masuk, dan ekspor data master SPPG &amp; KMP.</p>
+                </div>
+                <div class="card-meta-grid">
+                  <div class="meta-item">
+                    <span class="meta-label">Akses</span>
+                    <span class="meta-value">Administrator</span>
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-label">Layanan</span>
+                    <span class="meta-value">Rekap &amp; Verifikasi</span>
+                  </div>
+                </div>
               </div>
             </div>
+
             <div class="card-foot">
-              <span class="btn-link-label">Buka Panel Admin <span>&rarr;</span></span>
-              <span class="server-tag">admin-sppg-kmp</span>
+              <div class="card-action-bar">
+                <span>Buka Panel Admin</span>
+                <span class="action-arrow-circle">&rarr;</span>
+              </div>
             </div>
           </div>
         </div>
@@ -971,48 +1152,86 @@
 
         <div class="apps-grid">
           <!-- Input PKL & Bangli -->
-          <a href="https://tapem-pkl.vercel.app/" target="_blank" rel="noopener noreferrer" class="service-card green-top" data-type="operasional" data-keywords="pkl bangli pedagang kaki lima bangunan liar input tapem">
+          <a href="https://tapem-pkl.vercel.app/" target="_blank" rel="noopener noreferrer" class="service-card green-theme" data-type="operasional" data-keywords="pkl bangli pedagang kaki lima bangunan liar input tapem">
             <div>
-              <div class="card-head">
-                <div class="icon-box icon-green">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                  </svg>
+              <div class="card-banner">
+                <div class="card-banner-left">
+                  <div class="icon-box icon-green">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                  </div>
+                  <span class="module-code">MODUL 02</span>
                 </div>
                 <span class="pill-tag tag-wilayah">Input Petugas</span>
               </div>
-              <div class="card-content">
-                <h3>Input PKL &amp; Bangli</h3>
-                <p>Pendataan lokasi Pedagang Kaki Lima (PKL) dan Bangunan Liar (Bangli) oleh petugas wilayah.</p>
+
+              <div class="card-body">
+                <div>
+                  <h3>Input PKL &amp; Bangli</h3>
+                  <p>Pendataan lokasi Pedagang Kaki Lima (PKL) dan Bangunan Liar (Bangli) oleh petugas wilayah.</p>
+                </div>
+                <div class="card-meta-grid">
+                  <div class="meta-item">
+                    <span class="meta-label">Pengguna</span>
+                    <span class="meta-value">Petugas Wilayah</span>
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-label">Layanan</span>
+                    <span class="meta-value">Pendataan Titik</span>
+                  </div>
+                </div>
               </div>
             </div>
+
             <div class="card-foot">
-              <span class="btn-link-label">Buka Aplikasi Input <span>&rarr;</span></span>
-              <span class="server-tag">tapem-pkl</span>
+              <div class="card-action-bar">
+                <span>Buka Aplikasi Input</span>
+                <span class="action-arrow-circle">&rarr;</span>
+              </div>
             </div>
           </a>
 
           <!-- Admin PKL & Bangli -->
           <div role="button" tabindex="0" class="service-card admin-card" data-type="admin" data-title="Admin PKL & Bangli" data-url="https://tapem-admin.vercel.app/" data-keywords="admin pkl bangli tapem rekap monitoring">
             <div>
-              <div class="card-head">
-                <div class="icon-box icon-gold">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                  </svg>
+              <div class="card-banner">
+                <div class="card-banner-left">
+                  <div class="icon-box icon-gold">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                  </div>
+                  <span class="module-code">ADMIN 02</span>
                 </div>
                 <span class="pill-tag tag-admin">Admin &bull; Terkunci</span>
               </div>
-              <div class="card-content">
-                <h3>Admin PKL &amp; Bangli</h3>
-                <p>Panel administrator pengelolaan, validasi, dan rekap data penataan PKL &amp; Bangli.</p>
+
+              <div class="card-body">
+                <div>
+                  <h3>Admin PKL &amp; Bangli</h3>
+                  <p>Panel administrator pengelolaan, validasi, dan rekap data penataan PKL &amp; Bangli.</p>
+                </div>
+                <div class="card-meta-grid">
+                  <div class="meta-item">
+                    <span class="meta-label">Akses</span>
+                    <span class="meta-value">Administrator</span>
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-label">Layanan</span>
+                    <span class="meta-value">Validasi &amp; Rekap</span>
+                  </div>
+                </div>
               </div>
             </div>
+
             <div class="card-foot">
-              <span class="btn-link-label">Buka Panel Admin <span>&rarr;</span></span>
-              <span class="server-tag">tapem-admin</span>
+              <div class="card-action-bar">
+                <span>Buka Panel Admin</span>
+                <span class="action-arrow-circle">&rarr;</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1022,7 +1241,7 @@
       <section class="category-block" data-section>
         <div class="category-header">
           <div class="category-title-wrap">
-            <span class="category-bar navy"></span>
+            <span class="category-bar gold"></span>
             <h2>Koordinasi Camat &amp; Lurah (Calur)</h2>
           </div>
           <span class="category-count">3 Aplikasi</span>
@@ -1032,72 +1251,129 @@
           <!-- Camat -->
           <a href="https://tapem.rf.gd/user_camat.html" target="_blank" rel="noopener noreferrer" class="service-card" data-type="operasional" data-keywords="camat kecamatan user calur tapem">
             <div>
-              <div class="card-head">
-                <div class="icon-box icon-blue">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 21h18"></path>
-                    <path d="M5 21V7l8-4v18"></path>
-                    <path d="M19 21V11l-6-4"></path>
-                  </svg>
+              <div class="card-banner">
+                <div class="card-banner-left">
+                  <div class="icon-box icon-blue">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 21h18"></path>
+                      <path d="M5 21V7l8-4v18"></path>
+                      <path d="M19 21V11l-6-4"></path>
+                    </svg>
+                  </div>
+                  <span class="module-code">CALUR 01</span>
                 </div>
                 <span class="pill-tag tag-operasional">Portal Kecamatan</span>
               </div>
-              <div class="card-content">
-                <h3>Portal Camat</h3>
-                <p>Akses pelaporan, pemantauan kinerja, dan administrasi kewilayahan tingkat Kecamatan.</p>
+
+              <div class="card-body">
+                <div>
+                  <h3>Portal Camat</h3>
+                  <p>Akses pelaporan, pemantauan kinerja, dan administrasi kewilayahan tingkat Kecamatan.</p>
+                </div>
+                <div class="card-meta-grid">
+                  <div class="meta-item">
+                    <span class="meta-label">Pengguna</span>
+                    <span class="meta-value">Camat / Kec.</span>
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-label">Layanan</span>
+                    <span class="meta-value">Laporan Kecamatan</span>
+                  </div>
+                </div>
               </div>
             </div>
+
             <div class="card-foot">
-              <span class="btn-link-label">Buka Portal Camat <span>&rarr;</span></span>
-              <span class="server-tag">tapem.rf.gd</span>
+              <div class="card-action-bar">
+                <span>Buka Portal Camat</span>
+                <span class="action-arrow-circle">&rarr;</span>
+              </div>
             </div>
           </a>
 
           <!-- Lurah -->
-          <a href="https://tapem.rf.gd/user_lurah.html" target="_blank" rel="noopener noreferrer" class="service-card green-top" data-type="operasional" data-keywords="lurah kelurahan user calur tapem">
+          <a href="https://tapem.rf.gd/user_lurah.html" target="_blank" rel="noopener noreferrer" class="service-card green-theme" data-type="operasional" data-keywords="lurah kelurahan user calur tapem">
             <div>
-              <div class="card-head">
-                <div class="icon-box icon-green">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                  </svg>
+              <div class="card-banner">
+                <div class="card-banner-left">
+                  <div class="icon-box icon-green">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                  </div>
+                  <span class="module-code">CALUR 02</span>
                 </div>
                 <span class="pill-tag tag-wilayah">Portal Kelurahan</span>
               </div>
-              <div class="card-content">
-                <h3>Portal Lurah</h3>
-                <p>Akses pengisian laporan harian, data kewilayahan, dan koordinasi tingkat Kelurahan.</p>
+
+              <div class="card-body">
+                <div>
+                  <h3>Portal Lurah</h3>
+                  <p>Akses pengisian laporan harian, data kewilayahan, dan koordinasi tingkat Kelurahan.</p>
+                </div>
+                <div class="card-meta-grid">
+                  <div class="meta-item">
+                    <span class="meta-label">Pengguna</span>
+                    <span class="meta-value">Lurah / Kel.</span>
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-label">Layanan</span>
+                    <span class="meta-value">Laporan Kelurahan</span>
+                  </div>
+                </div>
               </div>
             </div>
+
             <div class="card-foot">
-              <span class="btn-link-label">Buka Portal Lurah <span>&rarr;</span></span>
-              <span class="server-tag">tapem.rf.gd</span>
+              <div class="card-action-bar">
+                <span>Buka Portal Lurah</span>
+                <span class="action-arrow-circle">&rarr;</span>
+              </div>
             </div>
           </a>
 
           <!-- Admin Calur -->
           <div role="button" tabindex="0" class="service-card admin-card" data-type="admin" data-title="Admin Calur (Master)" data-url="https://tapem.rf.gd/master.html" data-keywords="admin calur master camat lurah tapem">
             <div>
-              <div class="card-head">
-                <div class="icon-box icon-gold">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                  </svg>
+              <div class="card-banner">
+                <div class="card-banner-left">
+                  <div class="icon-box icon-gold">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                  </div>
+                  <span class="module-code">ADMIN 03</span>
                 </div>
                 <span class="pill-tag tag-admin">Admin &bull; Terkunci</span>
               </div>
-              <div class="card-content">
-                <h3>Admin Calur (Master)</h3>
-                <p>Dashboard induk monitoring pelaporan seluruh Camat dan Lurah se-Kota Bandung.</p>
+
+              <div class="card-body">
+                <div>
+                  <h3>Admin Calur (Master)</h3>
+                  <p>Dashboard induk monitoring pelaporan seluruh Camat dan Lurah se-Kota Bandung.</p>
+                </div>
+                <div class="card-meta-grid">
+                  <div class="meta-item">
+                    <span class="meta-label">Akses</span>
+                    <span class="meta-value">Administrator</span>
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-label">Layanan</span>
+                    <span class="meta-value">Monitoring Pusat</span>
+                  </div>
+                </div>
               </div>
             </div>
+
             <div class="card-foot">
-              <span class="btn-link-label">Buka Panel Admin <span>&rarr;</span></span>
-              <span class="server-tag">tapem.rf.gd</span>
+              <div class="card-action-bar">
+                <span>Buka Panel Admin</span>
+                <span class="action-arrow-circle">&rarr;</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1111,7 +1387,7 @@
     </div>
   </main>
 
-  <!-- Footer Resmi dengan Logo & Watermark Instansi -->
+  <!-- Footer Resmi -->
   <footer>
     <div class="container footer-inner">
       <div class="footer-brand">
