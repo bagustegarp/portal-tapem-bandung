@@ -95,9 +95,9 @@
       z-index: 30;
     }
 
-    /* Navbar Atas + Watermark Logo BAGTAPEM */
+    /* Navbar Atas Bersih & Proporsional */
     .navbar {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.6);
@@ -106,20 +106,6 @@
       top: 0;
       z-index: 25;
       padding: 12px 0;
-      overflow: hidden;
-    }
-
-    .navbar-watermark {
-      position: absolute;
-      right: 2%;
-      top: 50%;
-      transform: translateY(-50%);
-      height: 118px;
-      width: auto;
-      opacity: 0.085;
-      pointer-events: none;
-      user-select: none;
-      z-index: 0;
     }
 
     .navbar-inner {
@@ -141,13 +127,20 @@
     .logos-wrapper {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       padding-right: 14px;
       border-right: 1px solid var(--border-strong);
     }
 
-    .logos-wrapper img {
+    .logos-wrapper img.logo-pemkot {
       height: 40px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logos-wrapper img.logo-bagtapem {
+      height: 30px;
       width: auto;
       object-fit: contain;
       display: block;
@@ -220,13 +213,12 @@
       color: #065f46;
     }
 
-    /* Header Banner Atas (Menyatu dengan Full Background Bandung) */
+    /* Header Sambutan Atas (Clear + Watermark BAGTAPEM Utuh di Kanan) */
     .hero {
       position: relative;
       color: #ffffff;
-      padding: 40px 0 36px;
+      padding: 44px 0 38px;
       z-index: 1;
-      overflow: hidden;
     }
 
     .hero-inner {
@@ -235,6 +227,7 @@
       justify-content: space-between;
       gap: 24px;
       position: relative;
+      min-height: 110px;
     }
 
     .hero-content {
@@ -245,42 +238,20 @@
 
     .hero-header-watermark {
       position: absolute;
-      right: 10px;
+      right: 6px;
       top: 50%;
       transform: translateY(-50%);
-      width: 190px;
+      width: 220px;
       height: auto;
-      opacity: 0.11;
+      object-fit: contain;
+      opacity: 0.13;
       pointer-events: none;
       user-select: none;
       z-index: 1;
     }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      backdrop-filter: blur(8px);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      margin-bottom: 14px;
-    }
-
-    .hero-badge .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
-    }
-
     .hero h1 {
-      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      font-size: clamp(1.7rem, 3.3vw, 2.4rem);
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.2;
@@ -454,7 +425,7 @@
       border-radius: 999px;
     }
 
-    /* Grid & Desain Kartu Layanan Modern (Berisi, Tegas, Tidak Kosong) */
+    /* Grid & Desain Kartu Layanan Modern */
     .apps-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
@@ -490,7 +461,6 @@
       display: none;
     }
 
-    /* Header Atas Kartu Berwarna Lembut */
     .card-banner {
       padding: 16px 20px;
       display: flex;
@@ -581,7 +551,6 @@
       border: 1px solid #fcd34d;
     }
 
-    /* Isi Tengah Kartu */
     .card-body {
       padding: 18px 20px 14px;
       flex: 1;
@@ -605,7 +574,6 @@
       margin-bottom: 16px;
     }
 
-    /* Kotak Ringkasan Info Agar Kartu Terstruktur & Tidak Kosong */
     .card-meta-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -645,7 +613,6 @@
       color: var(--text-main);
     }
 
-    /* Footer Kartu dengan Tombol Aksi Modern */
     .card-foot {
       padding: 12px 20px 18px;
     }
@@ -687,7 +654,6 @@
       transform: translateX(3px);
     }
 
-    /* Tema Hijau saat Hover */
     .service-card.green-theme .card-action-bar {
       color: var(--bdg-green);
     }
@@ -701,7 +667,6 @@
       color: var(--bdg-green);
     }
 
-    /* Tema Admin Emas saat Hover */
     .service-card.admin-card .card-action-bar {
       background: #fffbeb;
       color: var(--bdg-gold);
@@ -922,7 +887,7 @@
 
     /* Footer Resmi */
     footer {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       border-top: 1px solid rgba(255, 255, 255, 0.6);
       padding: 20px 0;
@@ -962,10 +927,12 @@
     }
 
     @media (max-width: 640px) {
-      .logos-wrapper img { height: 34px; }
+      .logos-wrapper img.logo-pemkot { height: 34px; }
+      .logos-wrapper img.logo-bagtapem { height: 25px; }
       .brand-name { font-size: 0.92rem; }
-      .hero { padding: 30px 0 26px; }
-      .hero-header-watermark { width: 130px; opacity: 0.09; }
+      .hero { padding: 32px 0 28px; }
+      .hero-inner { min-height: 90px; }
+      .hero-header-watermark { width: 150px; opacity: 0.11; }
       .apps-grid { grid-template-columns: 1fr; }
       .footer-inner { flex-direction: column; text-align: center; }
     }
@@ -976,15 +943,13 @@
   <!-- Pita Warna Identitas Kota Bandung -->
   <div class="bandung-ribbon"></div>
 
-  <!-- Navigasi & Header Atas + Watermark BAGTAPEM -->
+  <!-- Navigasi & Header Atas -->
   <header class="navbar">
-    <img src="logo-bagtapem.png" alt="" class="navbar-watermark" aria-hidden="true" />
-
     <div class="container navbar-inner">
       <div class="brand-group">
         <div class="logos-wrapper">
-          <img src="logo-pemkot.png" alt="Logo Pemerintah Kota Bandung" />
-          <img src="logo-bagtapem.png" alt="Logo Bagian Tata Pemerintahan" />
+          <img src="logo-pemkot.png" alt="Logo Pemerintah Kota Bandung" class="logo-pemkot" />
+          <img src="logo-bagtapem.png" alt="Logo Bagian Tata Pemerintahan" class="logo-bagtapem" />
         </div>
         <div class="brand-titles">
           <span class="brand-kicker">Pemerintah Kota Bandung</span>
@@ -1005,14 +970,10 @@
     </div>
   </header>
 
-  <!-- Header Sambutan dengan Watermark Logo BAGTAPEM -->
+  <!-- Header Sambutan dengan Watermark Logo BAGTAPEM Utuh -->
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-content">
-        <div class="hero-badge">
-          <span class="pulse-dot"></span>
-          <span>SISTEM INFORMASI &amp; PELAPORAN TERINTEGRASI</span>
-        </div>
         <h1>Portal Layanan Digital Terpadu</h1>
         <p>Akses satu pintu untuk pendataan lapangan, pelaporan kewilayahan Kecamatan &amp; Kelurahan, serta dashboard monitoring Bagian Tata Pemerintahan Kota Bandung.</p>
       </div>
