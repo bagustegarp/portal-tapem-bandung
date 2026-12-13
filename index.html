@@ -1296,7 +1296,7 @@
 
     const SESSION_KEY = "bagtapem_bandung_unlocked_admins";
     let pendingUrl = "";
-    let pendingTargetId = ""; // Menyimpan ID kartu admin spesifik atau "ALL" untuk keseluruhan
+    let pendingTargetId = ""; // ID kartu admin spesifik (sekali buka lalu terkunci lagi) atau "ALL" untuk keseluruhan
 
     // 1. Jam & Tanggal Real-time (WIB)
     function updateClock() {
@@ -1316,7 +1316,7 @@
     updateClock();
     setInterval(updateClock, 15000);
 
-    // 2. Status Kunci Admin (Per-Kartu vs Keseluruhan)
+    // 2. Status Kunci Admin (Sekali Buka per Kartu vs Buka Keseluruhan)
     function getUnlockedAdmins() {
       try {
         const raw = sessionStorage.getItem(SESSION_KEY);
@@ -1329,14 +1329,6 @@
 
     function isAdminUnlocked(adminId) {
       return getUnlockedAdmins().includes(adminId);
-    }
-
-    function unlockSingleAdmin(adminId) {
-      const current = getUnlockedAdmins();
-      if (!current.includes(adminId)) {
-        current.push(adminId);
-        sessionStorage.setItem(SESSION_KEY, JSON.stringify(current));
-      }
     }
 
     function unlockAllAdmins() {
@@ -1370,9 +1362,6 @@
       if (unlockedCount === totalAdmins && totalAdmins > 0) {
         lockBtn.classList.add("unlocked");
         lockText.textContent = "Admin Terbuka (Klik untuk Kunci)";
-      } else if (unlockedCount > 0) {
-        lockBtn.classList.remove("unlocked");
-        lockText.textContent = `Buka Semua Admin (${unlockedCount}/${totalAdmins})`;
       } else {
         lockBtn.classList.remove("unlocked");
         lockText.textContent = "Admin Terkunci";
@@ -1442,10 +1431,10 @@
     document.getElementById("adminPassForm").addEventListener("submit", function(e) {
       e.preventDefault();
       if (passInput.value.trim() === KODE_AKSES_ADMIN) {
+        // Hanya simpan status terbuka jika dibuka lewat tombol Admin Keseluruhan ("ALL").
+        // Jika dibuka per-kartu, langsung buka link dan biarkan kartu tetap terkunci otomatis.
         if (pendingTargetId === "ALL") {
           unlockAllAdmins();
-        } else if (pendingTargetId) {
-          unlockSingleAdmin(pendingTargetId);
         }
 
         syncAdminUI();
