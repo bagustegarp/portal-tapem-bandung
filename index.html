@@ -4,6 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal Layanan Terpadu — Bagian Tata Pemerintahan Kota Bandung</title>
+  <meta name="description" content="Akses satu pintu untuk pendataan lapangan, pelaporan kewilayahan Kecamatan & Kelurahan, serta dashboard monitoring Bagian Tata Pemerintahan Kota Bandung." />
+
+  <!-- Meta Preview WhatsApp & Media Sosial (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BAGTAPEM Kota Bandung" />
+  <meta property="og:title" content="Portal Layanan Digital Terpadu — BAGTAPEM Kota Bandung" />
+  <meta property="og:description" content="Akses satu pintu pendataan SPPG & KMP, penataan PKL & Bangli, serta pelaporan kewilayahan Camat & Lurah Kota Bandung." />
+  <meta property="og:image" content="bg-bandung.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Portal Layanan Digital Terpadu — BAGTAPEM Kota Bandung" />
+  <meta name="twitter:description" content="Akses satu pintu pendataan SPPG & KMP, penataan PKL & Bangli, serta pelaporan kewilayahan Camat & Lurah Kota Bandung." />
+  <meta name="twitter:image" content="bg-bandung.jpg" />
 
   <!-- Logo di Atas Tab Bar Browser (Favicon) -->
   <link rel="icon" type="image/png" href="logo-pemkot.png" />
@@ -490,12 +502,12 @@
       line-height: 1.48;
     }
 
-    /* Baris Bawah Kartu: Metadata Kiri + Tombol Aksi Kanan */
+    /* Baris Bawah Kartu: Metadata Kiri + Tombol Salin & Aksi Kanan */
     .card-bottom-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -506,7 +518,7 @@
     .card-meta-pair {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -529,14 +541,53 @@
       line-height: 1.3;
     }
 
+    .card-actions-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    /* Tombol Kecil Salin Link */
+    .copy-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-body);
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .copy-link-btn:hover {
+      background: #f1f5f9;
+      color: var(--text-main);
+      border-color: #94a3b8;
+    }
+
+    .copy-link-btn.copied {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #047857;
+    }
+
     /* Tombol Aksi di Pojok Kanan Bawah Kartu */
     .card-cta-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 13px;
+      height: 30px;
+      padding: 0 12px;
       border-radius: 7px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: #ffffff;
       background: var(--bdg-blue);
@@ -932,7 +983,13 @@
                     <span class="meta-value">Formulir Pendataan</span>
                   </div>
                 </div>
-                <span class="card-cta-btn">Buka Aplikasi Input &rarr;</span>
+                <div class="card-actions-group">
+                  <button type="button" class="copy-link-btn" data-copy-url="https://sppg-kmp-bandung.vercel.app/" title="Salin tautan aplikasi">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <span>Salin</span>
+                  </button>
+                  <span class="card-cta-btn">Buka Aplikasi Input &rarr;</span>
+                </div>
               </div>
             </div>
           </a>
@@ -958,13 +1015,19 @@
                     <span class="meta-value">Rekap &amp; Verifikasi</span>
                   </div>
                 </div>
-                <span class="card-cta-btn">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                  </svg>
-                  Buka Panel Admin &rarr;
-                </span>
+                <div class="card-actions-group">
+                  <button type="button" class="copy-link-btn" data-copy-url="https://admin-sppg-kmp-bandung.vercel.app/" title="Salin tautan aplikasi">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <span>Salin</span>
+                  </button>
+                  <span class="card-cta-btn">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Buka Panel Admin &rarr;
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -1000,7 +1063,13 @@
                     <span class="meta-value">Pendataan Titik</span>
                   </div>
                 </div>
-                <span class="card-cta-btn">Buka Aplikasi Input &rarr;</span>
+                <div class="card-actions-group">
+                  <button type="button" class="copy-link-btn" data-copy-url="https://tapem-pkl.vercel.app/" title="Salin tautan aplikasi">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <span>Salin</span>
+                  </button>
+                  <span class="card-cta-btn">Buka Aplikasi Input &rarr;</span>
+                </div>
               </div>
             </div>
           </a>
@@ -1026,13 +1095,19 @@
                     <span class="meta-value">Validasi &amp; Rekap</span>
                   </div>
                 </div>
-                <span class="card-cta-btn">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                  </svg>
-                  Buka Panel Admin &rarr;
-                </span>
+                <div class="card-actions-group">
+                  <button type="button" class="copy-link-btn" data-copy-url="https://tapem-admin.vercel.app/" title="Salin tautan aplikasi">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <span>Salin</span>
+                  </button>
+                  <span class="card-cta-btn">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Buka Panel Admin &rarr;
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -1068,7 +1143,13 @@
                     <span class="meta-value">Laporan Kecamatan</span>
                   </div>
                 </div>
-                <span class="card-cta-btn">Buka Portal Camat &rarr;</span>
+                <div class="card-actions-group">
+                  <button type="button" class="copy-link-btn" data-copy-url="https://tapem.rf.gd/user_camat.html" title="Salin tautan aplikasi">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <span>Salin</span>
+                  </button>
+                  <span class="card-cta-btn">Buka Portal Camat &rarr;</span>
+                </div>
               </div>
             </div>
           </a>
@@ -1094,7 +1175,13 @@
                     <span class="meta-value">Laporan Kelurahan</span>
                   </div>
                 </div>
-                <span class="card-cta-btn">Buka Portal Lurah &rarr;</span>
+                <div class="card-actions-group">
+                  <button type="button" class="copy-link-btn" data-copy-url="https://tapem.rf.gd/user_lurah.html" title="Salin tautan aplikasi">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <span>Salin</span>
+                  </button>
+                  <span class="card-cta-btn">Buka Portal Lurah &rarr;</span>
+                </div>
               </div>
             </div>
           </a>
@@ -1120,13 +1207,19 @@
                     <span class="meta-value">Monitoring Pusat</span>
                   </div>
                 </div>
-                <span class="card-cta-btn">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                  </svg>
-                  Buka Panel Admin &rarr;
-                </span>
+                <div class="card-actions-group">
+                  <button type="button" class="copy-link-btn" data-copy-url="https://tapem.rf.gd/master.html" title="Salin tautan aplikasi">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <span>Salin</span>
+                  </button>
+                  <span class="card-cta-btn">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Buka Panel Admin &rarr;
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -1335,7 +1428,43 @@
       if (e.key === "Escape" && modalOverlay.classList.contains("open")) closeModal();
     });
 
-    // 4. Filter & Pencarian Real-time
+    // 4. Tombol Salin Link di Setiap Kartu
+    function copyTextFallback(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+    }
+
+    document.querySelectorAll(".copy-link-btn").forEach(btn => {
+      btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const url = btn.getAttribute("data-copy-url");
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).catch(() => copyTextFallback(url));
+        } else {
+          copyTextFallback(url);
+        }
+
+        const originalHTML = btn.innerHTML;
+        btn.classList.add("copied");
+        btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Tersalin</span>`;
+
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.innerHTML = originalHTML;
+        }, 1800);
+      });
+    });
+
+    // 5. Filter & Pencarian Real-time
     let activeFilter = "all";
     const searchInput = document.getElementById("searchInput");
     const filterButtons = document.querySelectorAll(".filter-btn");
